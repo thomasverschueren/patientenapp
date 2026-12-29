@@ -1900,16 +1900,18 @@ if(t.alarm){h=`<div class="alarmbox"><h3 style="margin-top:0">Neem vandaag nog c
 if(it&&t.sec){const sec=document.getElementById(it.id+"-"+t.sec)||document.getElementById(it.id+"-na");h+=`<div class="card"><b>Misschien staat uw antwoord al in uw infofiche</b><p>Bekijk het hoofdstuk over de periode na de operatie in de fiche <strong>${esc(it.n)}</strong>.</p><div class="btns"><a class="btn sec" href="#${sec?sec.id:it.id}">Open de infofiche</a></div></div>`}
 if(A.t==="afspraak"){h+=`<div class="card"><b>Afspraak maken of wijzigen</b><p>Maak online een afspraak via mynexuz, of bel het secretariaat op <strong style="white-space:nowrap">057 35 73 70</strong>.</p><div class="btns"><a class="btn" href="https://www.mynexuz.be/afspraken/maak-afspraak?ziekenhuisCode=JYZ" target="_blank" rel="noopener">Online afspraak</a></div></div>`}
 const subj=`${t.n}${it?" – "+it.n:""}${doc?" – "+doc:""}`;
-h+=`<div class="card"><b>Stel uw vraag aan de dienst</b><p>Typ hieronder kort uw vraag. Kopieer de tekst en plak hem in het contactformulier op onze website (kies daar als type <em>${A.t==="afspraak"?"Algemene vraag":"Controle na operatie"}</em> en als aandoening <em>${esc(j.n==="Nek en rug"?"Rug":j.n)}</em>), of bel ons.</p>
+h+=`<div class="card"><b>Stel uw vraag aan de dienst</b><p>Typ hieronder kort uw vraag. Ze komt per e-mail bij ons secretariaat terecht.</p>
 <label for="aq" style="font-weight:700">Uw vraag</label>
 <textarea id="aq" placeholder="Bijvoorbeeld: mijn wonde is 12 dagen na de operatie nog wat vochtig. Moet ik iets doen?"></textarea>
-<div class="btns"><button class="btn" type="button" id="acopy">Kopieer mijn vraag</button><a class="btn sec" href="https://www.orthopedie-yperman.be/contact" target="_blank" rel="noopener">Naar het contactformulier</a></div>
-<p id="acopied" class="scale" aria-live="polite"></p>
+<div class="btns"><a class="btn" id="amail" href="mailto:secortho@yperman.net">Verstuur mijn vraag</a></div>
+<p id="amelding" class="scale" aria-live="polite">Uw mailprogramma opent met uw vraag erin. Vul uw naam en telefoonnummer aan en klik daar op verzenden.</p>
 <p style="margin:0">Liever bellen? <strong style="white-space:nowrap">057 35 73 70</strong> · e-mail: <strong>secortho@yperman.net</strong></p></div>`;
 b.innerHTML=`<div class="res"><p class="scale" style="margin-top:0">${esc(subj)}</p>${h}</div>`+back("t");
 const q=$("aq");try{q.value=sessionStorage.getItem("aq")||""}catch(e){}
 q.addEventListener("input",()=>{try{sessionStorage.setItem("aq",q.value)}catch(e){}});
-$("acopy").addEventListener("click",async()=>{const txt=`Arts: ${doc||"onbekend"}\nGewricht: ${j.n}\nIngreep: ${it?it.n:"onbekend"}\nOnderwerp: ${t.n}\n\nVraag: ${q.value.trim()}`;try{await navigator.clipboard.writeText(txt);$("acopied").textContent="Gekopieerd. Plak de tekst in het contactformulier."}catch(e){q.value=txt;q.select();$("acopied").textContent="Kopiëren lukte niet automatisch: de tekst is geselecteerd, kopieer hem zelf."}})}
+const zetMail=()=>{$("amail").href="mailto:secortho@yperman.net?subject="+encodeURIComponent("Vraag: "+subj)+"&body="+encodeURIComponent(`Naam: \nTelefoonnummer: \n\nArts: ${doc||"onbekend"}\nGewricht: ${j.n}\nIngreep: ${it?it.n:"onbekend"}\nOnderwerp: ${t.n}\n\nVraag: ${q.value.trim()}`.replace(/\n/g,"\r\n"))};
+zetMail();const uitleg=$("amelding").textContent;q.addEventListener("input",()=>{zetMail();$("amelding").textContent=uitleg});
+$("amail").addEventListener("click",e=>{if(!q.value.trim()){e.preventDefault();$("amelding").textContent="Typ eerst uw vraag.";q.focus();return}$("amelding").innerHTML="Uw vraag staat klaar in uw mailprogramma. Klik daar nog op verzenden. Opent er niets? Mail dan naar <strong>secortho@yperman.net</strong> of bel ons."})}
 $("abody").addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;
 if(x.dataset.j2){A.j=x.dataset.j2;A.d=null;A.i=null;A.t=null}
 else if(x.dataset.d!==undefined){A.d=x.dataset.d}
