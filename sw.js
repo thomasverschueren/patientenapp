@@ -1,6 +1,6 @@
 // Service worker: maakt de app offline beschikbaar.
 // Verhoog VERSIE bij elke wijziging aan de app, zodat telefoons de nieuwe versie ophalen.
-const VERSIE = "2026-12-29-21";
+const VERSIE = "2026-12-30-24";
 const CACHE = "orthopedie-" + VERSIE;
 const BESTANDEN = [
   "./",
